@@ -1,0 +1,7 @@
+project_id = "oxgtzqvfkhtjnnjmhjmy"
+
+[functions.call-user]
+verify_jwt = false
+
+[functions.send-sms]
+verify_jwt = false
