@@ -45,7 +45,11 @@ export function SymptomInput({ language, onSubmit }: SymptomInputProps) {
           <Button
             variant={inputMode === 'voice' ? 'default' : 'outline'}
             size="sm"
-            onClick={() => setInputMode('voice')}
+            onClick={() => {
+              setInputMode('voice');
+              setTextInput(''); // Clear text when switching to voice
+              setValidationError(null);
+            }}
             className="flex-1"
           >
             <span className="flex items-center gap-2">
@@ -55,7 +59,11 @@ export function SymptomInput({ language, onSubmit }: SymptomInputProps) {
           <Button
             variant={inputMode === 'text' ? 'default' : 'outline'}
             size="sm"
-            onClick={() => setInputMode('text')}
+            onClick={() => {
+              setInputMode('text');
+              voice.clearTranscript(); // Clear voice transcript when switching to text
+              setValidationError(null);
+            }}
             className="flex-1"
           >
             <Keyboard className="h-4 w-4 mr-2" />
